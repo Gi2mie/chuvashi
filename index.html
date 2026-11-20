@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161310">
+  <meta name="description" content="Презентация о Чувашии и чувашском народе. История Среднего Поволжья, язык, праздник Акатуй, костюм, театр и современное искусство.">
+  <title>Чуваши – интерактивная презентация</title>
+  <link rel="icon" type="image/png" href="assets/mark.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="volga-map.css">
+  <link rel="stylesheet" href="alphabet-slide.css">
+  <link rel="stylesheet" href="costume-slide.css">
+  <link rel="stylesheet" href="history-slides.css">
+  <script src="presentation.js" defer></script>
+  <script src="alphabet-slide.js" defer></script>
+  <script src="map-geography.js" defer></script>
+  <script src="volga-map.js" defer></script>
+  <script src="costume-slide.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" type="button" data-go="0" aria-label="Чуваши, вернуться к началу">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Чуваши</span>
+    </button>
+    <div class="top-actions">
+      <button class="text-button sources-trigger" type="button" data-dialog="sources">Источники</button>
+      <button class="icon-button fullscreen" type="button" aria-label="На весь экран" title="На весь экран">
+        <span class="fullscreen-icon" aria-hidden="true"></span>
+      </button>
+      <button class="text-button contents-trigger" type="button" data-dialog="contents">
+        <span class="contents-icon" aria-hidden="true"></span>Оглавление
+      </button>
+    </div>
+  </header>
+
+  <main class="deck" tabindex="0" aria-label="Презентация о чувашах">
+    <section class="slide hero is-active" id="nachalo" aria-labelledby="title-1" data-topic="Титульный слайд">
+      <div class="cover">
+        <img class="cover-visual media-reveal" src="assets/volga-illustration.webp" alt="Рисованный пейзаж Волги на закате" fetchpriority="high">
+        <div class="cover-copy">
+          <h1 id="title-1" class="reveal">Чуваши</h1>
+          <p class="cover-subtitle reveal">История и культура Чувашии</p>
+        </div>
+        <div class="cover-footer">
+          <button class="primary reveal" type="button" data-go="1">Начать просмотр</button>
+          <p class="cover-byline reveal">
+            <strong>Махитаров Руслан</strong>
+            <span>Н-АТП-б-о-26-1</span>
+          </p>
+        </div>
+      </div>
+      <template class="refs">
+        <a href="https://commons.wikimedia.org/wiki/File:Закат_на_Волге_в_Чебоксарах_-_panoramio.jpg">Фотореференс пейзажа · nikseden, CC BY-SA 3.0</a>
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/">Лицензия фотографии Волги</a>
+      </template>
+    </section>
+
+    <section class="slide paper" id="volga" aria-labelledby="title-2" data-topic="География" data-title="Где живут чуваши">
+      <div class="spread map-spread">
+        <div class="copy">
+          <p class="eyebrow reveal">География</p>
+          <h2 id="title-2" class="reveal">Где живут<br>чуваши</h2>
+          <p class="body-copy reveal">Чебоксары, по-чувашски <strong lang="cv">Шупашкар</strong>, – столица Чувашии на Волге. Новочебоксарск известен ГЭС, Канаш – железнодорожным узлом, а Мариинский Посад – купеческой историей.</p>
+          <div class="stat reveal">
+            <strong>1,07 <small>млн</small></strong>
+            <span>жителей России назвали себя чувашами по переписи, проведённой в 2021 году.</span>
+          </div>
+        </div>
+        <figure class="map media-reveal">
+          <div class="map-frame">
+            <canvas id="volga-map" role="img" aria-label="Рельефная карта Чувашии. Чебоксары, Новочебоксарск, Мариинский Посад и Козловка стоят на Волге. Канаш расположен южнее, в глубине республики."></canvas>
+            <div class="city-pins" role="group" aria-label="Города Чувашии" aria-describedby="map-instructions"></div>
+            <section class="city-card" id="city-card" aria-labelledby="city-card-title" aria-hidden="true" tabindex="-1" inert>
+              <img class="city-card-image" alt="">
+              <div class="city-card-text">
+                <h3 id="city-card-title"></h3>
+                <p class="city-card-fact"></p>
+                <a class="city-card-source" target="_blank" rel="noopener noreferrer">Источник</a>
+              </div>
+            </section>
+          </div>
+          <figcaption>
+            <span>Северная и центральная Чувашия · <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></span>
+            <span class="map-instructions" id="map-instructions">
+              <span class="map-instructions-pointer">Наведите курсор на точку или выберите её клавиатурой</span>
+              <span class="map-instructions-touch">Коснитесь точки на карте</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <template class="refs">
+        <a href="https://gcheb.cap.ru/about/istoricheskaya-spravka">Администрация Чебоксар · Историческая справка</a>
+        <a href="https://rosstat.gov.ru/vpn/2020/Tom5_Nacionalnyj_sostav_i_vladenie_yazykami">Росстат · Итоги переписи, том 5, таблица 1</a>
+        <a href="https://www.geoboundaries.org/api/current/gbOpen/RUS/ADM1/">Границы · geoBoundaries / © OpenStreetMap contributors</a>
+        <a href="https://www.openstreetmap.org/copyright">Лицензия административных границ · ODbL</a>
+        <a href="https://openfreemap.org/">Контуры берегов · OpenFreeMap / © OpenStreetMap contributors</a>
+        <a href="https://openmaptiles.org/">Картографические слои · OpenMapTiles</a>
+        <a href="https://registry.opendata.aws/terrain-tiles/">Высоты рельефа · Mapzen Terrain Tiles, SRTM / USGS</a>
+        <a href="https://www.geonames.org/">Координаты городов · GeoNames</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Вид_на_залив_(Чебоксары).jpg">Чебоксары · Иллюстрация по фото Георгия Долгопского, CC0 1.0</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Чебоксарская_ГЭС.JPG">Новочебоксарск · Иллюстрация по фото Ивана Сливы, CC BY-SA 3.0</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Вид_с_Государевой_горы_(Мариинский_Посад).jpg">Мариинский Посад · Иллюстрация по фото Олега Ефремова, CC BY-SA 4.0</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Дом_математика_Николая_Лобачевского_в_Козловке_(01).jpg">Козловка · Иллюстрация по фото Марата Сафарова, CC BY 4.0</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Kanash_railway_station_08-2016.jpg">Канаш · Иллюстрация по фото А. Савина, Википедия, Free Art License</a>
+        <a href="https://artlibre.org/licence/lal/en/">Лицензия иллюстрации вокзала Канаша · Free Art License</a>
+      </template>
+    </section>
+
+    <section class="slide charcoal" id="bulgary" aria-labelledby="title-4" data-topic="История">
+      <div class="history-scene">
+        <figure class="history-landscape media-reveal">
+          <img src="assets/volga-history.webp" alt="Деревянная пристань и лодки на берегу широкой реки" width="1672" height="941" loading="lazy">
+        </figure>
+        <div class="history-copy">
+          <p class="eyebrow reveal">Среднее Поволжье</p>
+          <h2 id="title-4" class="reveal">История Чувашии</h2>
+          <p class="body-copy reveal">В Средние века по Волге и Каме шли торговые пути Волжской Булгарии. По одной из основных научных версий, чувашский народ сформировался при участии волжских булгар и местного населения Поволжья.</p>
+          <p class="body-copy reveal">В 1920 году образовали Чувашскую автономную область – предшественницу современной республики.</p>
+        </div>
+      </div>
+      <template class="refs">
+        <a href="https://archaeolog.ru/media/books_sov_archaeology/1993_book01.pdf">Институт археологии РАН · Археология булгарских поселений у слияния Волги и Камы</a>
+        <a href="https://whc.unesco.org/en/list/981/">ЮНЕСКО · Болгарский историко-археологический комплекс</a>
+        <a href="https://chuvenc.ru/show_Publication/3719">Чувашская энциклопедия · Происхождение чувашей</a>
+        <a href="https://docs.historyrussia.org/ru/nodes/343170-dekret-vserossiyskogo-tsentralnogo-ispolnitelnogo-komiteta-i-soveta-narodnyh-komissarov-ob-obrazovanii-avtonomnoy-chuvashskoy-oblasti-24-iyunya-1920-g">Декрет об образовании Чувашской автономной области, 1920</a>
+      </template>
+    </section>
+
+    <section class="slide red" id="yazyk" aria-labelledby="title-3" data-topic="Язык">
+      <div class="spread alphabet-spread">
+        <div class="copy">
+          <h2 id="title-3" class="reveal">Чувашский язык</h2>
+          <p class="body-copy reveal">Чувашский – единственный живой язык булгарской ветви тюркских языков. В республике он имеет статус государственного наравне с русским.</p>
+          <p class="body-copy reveal"><strong lang="cv">Чӑваш чӗлхи</strong> означает «чувашский язык». Уже в этих двух словах встречаются <strong lang="cv">ӑ</strong> и <strong lang="cv">ӗ</strong> – две из четырёх букв, которых нет в русском алфавите.</p>
+        </div>
+        <div class="alphabet-study media-reveal">
+          <p class="alphabet-instruction" id="alphabet-instruction">Выберите букву, чтобы увидеть пример</p>
+          <div class="alphabet-choices" role="group" aria-labelledby="alphabet-instruction">
+            <button type="button" aria-pressed="true" aria-controls="letter-a" lang="cv">Ӑ</button>
+            <button type="button" aria-pressed="false" aria-controls="letter-e" lang="cv">Ӗ</button>
+            <button type="button" aria-pressed="false" aria-controls="letter-s" lang="cv">Ҫ</button>
+            <button type="button" aria-pressed="false" aria-controls="letter-u" lang="cv">Ӳ</button>
+          </div>
+          <div class="alphabet-result" role="status" aria-atomic="true">
+            <div class="alphabet-example" id="letter-a">
+              <p class="alphabet-word" lang="cv"><mark>ӑ</mark>ш<mark>ӑ</mark></p>
+              <p class="alphabet-translation">тёплый</p>
+              <p class="alphabet-phrase"><span lang="cv">ӑшӑ кун</span> – тёплый день</p>
+            </div>
+            <div class="alphabet-example" id="letter-e" hidden>
+              <p class="alphabet-word" lang="cv"><mark>ӗ</mark>м<mark>ӗ</mark>р</p>
+              <p class="alphabet-translation">век</p>
+              <p class="alphabet-phrase"><span lang="cv">вӑтам ӗмӗрсем</span> – Средние века</p>
+            </div>
+            <div class="alphabet-example" id="letter-s" hidden>
+              <p class="alphabet-word" lang="cv"><mark>ҫ</mark>ӑлтӑр</p>
+              <p class="alphabet-translation">звезда</p>
+              <p class="alphabet-phrase"><span lang="cv">ҫӑлтӑрлӑ ҫӗр</span> – звёздная ночь</p>
+            </div>
+            <div class="alphabet-example" id="letter-u" hidden>
+              <p class="alphabet-word" lang="cv"><mark>ӳ</mark>с</p>
+              <p class="alphabet-translation">расти</p>
+              <p class="alphabet-phrase"><span lang="cv">ӳссе кай</span> – разрастись</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="refs">
+        <a href="https://minlang.iling-ran.ru/lang/chuvashskiy-yazyk">Институт языкознания РАН · Чувашский язык</a>
+        <a href="https://gs.cap.ru/doc/laws/2000/11/30/constitution-1">Госсовет Чувашии · Конституция, статья 8</a>
+        <a href="https://langworld-db.iling-ran.ru/ru/doculect/chuvash">Институт языкознания РАН · Булгарская ветвь</a>
+        <a href="https://elbibw.nbchr.ru/ellib/kchy/kchy_1_0000184.pdf">Учебник · О чувашском алфавите</a>
+        <a href="https://altaica.ru/LIBRARY/turks/Чувашско-русский%20словарь%201985.pdf">Чувашско-русский словарь · Век</a>
+        <a href="https://samahsar.chuvash.org/s/звездный">Русско-чувашские словари · Звёздный</a>
+        <a href="https://ru.samahsar.chuvash.org/article/46814.link">Чувашско-русский словарь · Расти</a>
+      </template>
+    </section>
+
+    <section class="slide paper" id="bukvar" aria-labelledby="title-5" data-topic="Письменность">
+      <div class="primer-spread">
+        <div class="primer-copy">
+          <p class="eyebrow reveal">Письменность</p>
+          <p class="primer-year reveal"><time datetime="1872">1872</time></p>
+          <h2 id="title-5" class="reveal">Школа и букварь</h2>
+          <p class="body-copy reveal">В 1868 году <a href="https://www.nbchr.ru/virt_jakovlev/prez/index.html" target="_blank" rel="noopener noreferrer">Иван Яковлев</a> начал учить чувашских детей в Симбирске. Вместе с соавторами он разработал азбуку на основе кириллицы, а в Казани вышел букварь с этой азбукой.</p>
+          <p class="body-copy reveal">На странице букваря слово <strong lang="cv">ура</strong> («нога») сначала дано целиком, затем разобрано на части и отдельные буквы.</p>
+        </div>
+        <figure class="primer-sheet media-reveal">
+          <img src="assets/yakovlev-primer-page.webp" alt="Страница чувашского букваря 1872 года с первыми упражнениями для чтения" width="918" height="1490" loading="lazy">
+          <figcaption>Лист с упражнениями · Национальная библиотека Чувашии</figcaption>
+        </figure>
+      </div>
+      <template class="refs">
+        <a href="https://nasledie.nbchr.ru/nasledie/yazyk/novaja-pismennost/">Национальная библиотека Чувашии · Новая чувашская письменность</a>
+        <a href="https://giachr-ext.kaisa.ru/yakovlev_disk/html/01.htm">Госархив Чувашии · Школа Ивана Яковлева в Симбирске</a>
+        <a href="https://elbib.nbchr.ru/lib_files/0/kpch_0_0000416.pdf#page=12">Скан букваря И. Яковлева, В. Белилина и А. Рекеева · Казань, 1872</a>
+      </template>
+    </section>
+
+    <section class="slide photo-slide festival" id="akatuy" aria-labelledby="title-8" data-topic="Праздник">
+      <div class="feature">
+        <img src="assets/akatuy-illustration.webp" alt="Рисунок участников чувашского праздника Акатуй" class="feature-img media-reveal" loading="lazy">
+        <div class="feature-copy">
+          <p class="eyebrow reveal">Праздник</p>
+          <h2 id="title-8" class="reveal">Когда заканчивается сев</h2>
+          <p class="body-copy reveal">С завершением весенних полевых работ связан чувашский праздник <strong>Акатуй</strong>. Сегодня на нём звучат песни, проходят народные игры и состязания, а гостей знакомят с блюдами чувашской кухни.</p>
+        </div>
+      </div>
+      <template class="refs">
+        <a href="https://chnmuseum.ru/wp-content/uploads/2022/08/almanac_2020.pdf#page=178">Чувашский национальный музей · Этнографическое исследование Акатуя</a>
+        <a href="https://zivil.cap.ru/press_center/publications/2022/07/12/v-civiljske-posle-dvuhletnego-pereriva-otgremela-t">Районный Акатуй в Цивильске</a>
+        <a href="https://chuvdram.ru/xiii-vsechuvashskij-akatuj-prazdnik-naczionalnyh-tradiczij-i-edineniya-chuvashskogo-naroda/">Фото с Акатуя 2024 года · Чувашский академический драматический театр</a>
+        <a href="https://vdnh.ru/events/dn-942/">ВДНХ · Кулинарная программа Акатуя</a>
+      </template>
+    </section>
+
+    <section class="slide costume" id="vyshivka" aria-labelledby="title-6" data-topic="Костюм и угощения">
+      <div class="costume-scene">
+        <img class="costume-setting" src="assets/akatuy-setting.webp" width="1672" height="941" alt="Люди в чувашских костюмах поют и танцуют на Акатуе" loading="lazy">
+        <div class="costume-heading">
+          <p class="eyebrow">На Акатуе</p>
+          <h2 id="title-6">Чувашский костюм</h2>
+        </div>
+        <div class="costume-people">
+          <div class="costume-woman woman-left">
+            <div class="costume-actor">
+              <img src="assets/costume-woman-keske.webp" width="392" height="1000" alt="Женщина в полный рост в чувашской холщовой рубахе с парными узорами на груди" loading="lazy">
+            </div>
+            <div class="costume-note note-keske">
+              <svg class="costume-arrow" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 6 C37 -6 67 7 97 44 M83 37 L97 44 L95 31"></path>
+              </svg>
+              <svg class="costume-arrow costume-arrow-tall" viewBox="0 0 60 150" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 2 C6 54 11 117 58 147 M43 143 L58 147 L55 135"></path>
+              </svg>
+              <button class="costume-trigger" type="button" aria-expanded="false" aria-controls="detail-keske">Рассмотреть узор</button>
+              <figure class="costume-popup" id="detail-keske" aria-hidden="true">
+                <img src="assets/keske-illustration.webp" alt="Две вышитые нагрудные розетки кӗскӗ на холсте крупным планом" loading="lazy">
+                <figcaption><strong lang="cv">Кӗскӗ</strong> – парные нагрудные узоры. Этот образец вышит на рубахе замужней женщины XIX века.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="costume-woman woman-right">
+            <div class="costume-actor">
+              <img src="assets/costume-woman-tukhya.webp" width="392" height="1000" alt="Девушка в полный рост в чувашском праздничном костюме и головном уборе тухья" loading="lazy">
+            </div>
+            <div class="costume-note note-tukhya">
+              <svg class="costume-arrow" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M98 40 C60 51 29 34 3 4 M16 11 L3 4 L5 17"></path>
+              </svg>
+              <button class="costume-trigger" type="button" aria-expanded="false" aria-controls="detail-tukhya">Рассмотреть тухью</button>
+              <figure class="costume-popup" id="detail-tukhya" aria-hidden="true">
+                <img src="assets/tukhya-illustration.webp" alt="Праздничная тухья крупным планом. Видны ряды цветного бисера и монет" loading="lazy">
+                <figcaption><strong>Тухья</strong> – девичий праздничный головной убор. Его украшали бисером и монетами.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="banquet" role="group" aria-label="Угощения на Акатуе">
+            <img class="banquet-table" src="assets/akatuy-table.webp" width="1510" height="902" alt="" loading="lazy">
+            <div class="costume-note dish-note dish-shurpe">
+              <button class="costume-trigger dish-trigger" type="button" aria-label="Какай шурпи" aria-expanded="false" aria-controls="detail-shurpe">
+                <img src="assets/dish-shurpe.webp" alt="" loading="lazy">
+                <span>Шурпи</span>
+              </button>
+              <figure class="costume-popup dish-popup" id="detail-shurpe" aria-hidden="true">
+                <img class="dish-cutout" src="assets/dish-shurpe.webp" alt="Миска чувашского мясного супа" loading="lazy">
+                <figcaption><strong lang="cv">Какай шӳрпи</strong> – наваристый чувашский суп из мясных субпродуктов.</figcaption>
+              </figure>
+            </div>
+            <div class="costume-note dish-note dish-huplu">
+              <button class="costume-trigger dish-trigger" type="button" aria-expanded="false" aria-controls="detail-huplu">
+                <img src="assets/dish-huplu.webp" alt="" loading="lazy">
+                <span>Хуплу</span>
+              </button>
+              <figure class="costume-popup dish-popup" id="detail-huplu" aria-hidden="true">
+                <img src="assets/huplu-illustration.webp" alt="Чувашский пирог хуплу в разрезе" loading="lazy">
+                <figcaption><strong>Хуплу</strong> – традиционный закрытый пирог. Картофель и мелко нарезанное мясо укладывают слоями, накрывают тестом и запекают.</figcaption>
+              </figure>
+            </div>
+            <div class="costume-note dish-note dish-pashalu">
+              <button class="costume-trigger dish-trigger" type="button" aria-expanded="false" aria-controls="detail-pashalu">
+                <img src="assets/dish-pashalu.webp" alt="" loading="lazy">
+                <span>Пашалу</span>
+              </button>
+              <figure class="costume-popup dish-popup" id="detail-pashalu" aria-hidden="true">
+                <img class="dish-cutout" src="assets/dish-pashalu.webp" alt="Круглые золотистые чувашские лепёшки" loading="lazy">
+                <figcaption><strong>Пашалу</strong> – круглая лепёшка из пресного теста. На Акатуе на ВДНХ её готовили из пшеничной муки.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="refs">
+        <a href="https://chnmuseum.ru/branches/музей-чувашской-вышивки/">Музей чувашской вышивки · Рубаха с узорами кӗскӗ</a>
+        <a href="https://collection.ethnomuseum.ru/entity/OBJECT/125565">Российский этнографический музей · Рубаха с нагрудными медальонами</a>
+        <a href="https://collection.ethnomuseum.ru/entity/OBJECT/209240">Российский этнографический музей · Крупный план кӗскӗ, РЭМ 674-19</a>
+        <a href="https://collection.ethnomuseum.ru/entity/OBJECT/155301">Российский этнографический музей · Тухья, РЭМ 8722-1</a>
+        <a href="https://vdnh.ru/events/dn-942/">ВДНХ · Хуплу, пашалу и какай шӳрпи в программе Акатуя</a>
+        <a href="https://nasledie.nbchr.ru/culture/hozyaistvo/kuhnya/">Национальная библиотека Чувашии · Чувашская кухня</a>
+        <a href="https://lib.kunstkamera.ru/files/lib/978-5-02-025605-7/978-5-02-025605-7_03.pdf">Кунсткамера · Традиционные чувашские блюда</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Хуплу.jpg">Фото хуплу · Wikimedia Commons, загружено Flaper, переведено в WebP</a>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">Лицензия фотографии хуплу · CC BY-SA 4.0</a>
+      </template>
+    </section>
+
+    <section class="slide photo-slide theater" id="narspi" aria-labelledby="title-10" data-topic="Театр">
+      <div class="feature">
+        <img src="assets/narspi-illustration.webp" alt="Рисунок сцены из спектакля «Нарспи»" class="feature-img media-reveal" loading="lazy">
+        <div class="feature-copy">
+          <p class="eyebrow reveal">Театр</p>
+          <h2 id="title-10" class="reveal">Чувашский со сцены</h2>
+          <p class="body-copy reveal">В школе Ивана Яковлева учился Константин Иванов, автор поэмы <strong>«Нарспи»</strong>. Её впервые напечатали в 1908 году. Нарспи любит Сетнера, но родители выдают её замуж за богатого Тахтамана.</p>
+          <p class="body-copy reveal">В 2025 году Чувашский драмтеатр имени Иванова представил новую постановку. Спектакль идёт на чувашском с синхронным переводом на русский.</p>
+        </div>
+      </div>
+      <template class="refs">
+        <a href="https://chuvdram.ru/about-the-theater/">Чувашский академический драматический театр</a>
+        <a href="https://www.nbchr.ru/sites/yakovlev/467.htm">Национальная библиотека Чувашии · Константин Иванов и школа Яковлева</a>
+        <a href="https://nbchr.ru/virt_ivanov/life05.htm">Национальная библиотека Чувашии · Первое издание «Нарспи»</a>
+        <a href="https://chuvdram.ru/repertoire/narspi/">«Нарспи» · Страница спектакля</a>
+        <a href="https://chuvdram.ru/afisha-i-bilety-noyabrya/">Афиша театра · Синхронный перевод «Нарспи»</a>
+      </template>
+    </section>
+
+    <section class="slide paper" id="perehod" aria-labelledby="title-11" data-topic="Современное искусство">
+      <div class="spread reverse">
+        <div class="copy">
+          <p class="eyebrow reveal">Чувашия сегодня</p>
+          <h2 id="title-11" class="reveal">Традиции в искусстве</h2>
+          <p class="body-copy reveal">В 2026 году в Музее чувашской вышивки в Чебоксарах прошла выставка <strong>«Переход»</strong>. Пять художниц обратились к народному костюму, семейным обрядам и фольклору.</p>
+          <p class="body-copy reveal">Екатерина Волкова собрала из зеркальных деталей образ Млечного Пути. В её работе он предстаёт дорогой, по которой, согласно чувашскому преданию, душа покидает земной мир.</p>
+        </div>
+        <figure class="plate exhibition media-reveal">
+          <img src="assets/perehod-illustration.webp" alt="Иллюстрация по фотографии экспоната выставки «Переход»" loading="lazy">
+          <figcaption>Иллюстрация по фотографии с выставки «Переход»</figcaption>
+        </figure>
+      </div>
+      <template class="refs">
+        <a href="https://chnmuseum.ru/news/выставка-молодых-чувашских-художник/">Чувашский национальный музей · Выставка «Переход»</a>
+        <a href="https://chnmuseum.ru/news/ценопад-на-переходе-билеты-на-выстав/">Фото работы с выставки · Чувашский национальный музей</a>
+        <a href="https://t.me/kashkartumlan/638">Екатерина Волкова · О работе «Хур кайӑк ҫулӗ»</a>
+      </template>
+    </section>
+
+    <section class="slide red closing" id="spasibo" aria-labelledby="title-12" data-topic="Финал" data-title="Тавтапуҫ!">
+      <div class="closing-inner">
+        <div class="closure-seal media-reveal" aria-hidden="true"><span class="brand-mark"></span></div>
+        <h2 id="title-12" lang="cv" class="reveal">Тавтапуҫ!</h2>
+        <p class="reveal">Спасибо!</p>
+        <p class="closing-summary reveal">Язык, на котором дети учились читать по букварю Яковлева, сегодня звучит в театре. Акатуй напоминает о земледельческих традициях, а вышивка и предания вдохновляют современных художников.</p>
+        <button class="primary reveal" type="button" data-go="0">С начала</button>
+      </div>
+      <template class="refs">
+        <a href="https://elbib.nbchr.ru/lib_files/0/kchy_0_0000067.pdf">Учебник чувашского языка · «Тавтапуҫ»</a>
+        <a href="https://ru.forvo.com/word/%D1%82%D0%B0%D0%B2%D1%82%D0%B0%D0%BF%D1%83%D2%AB%21/">Forvo · Произношение фразы, запись пользователя Armanti</a>
+      </template>
+    </section>
+  </main>
+
+  <footer class="controls" aria-label="Управление презентацией">
+    <div class="position">
+      <span class="counter" aria-live="polite"><strong id="current">01</strong><span aria-hidden="true"> / </span><span id="total">10</span></span>
+      <div id="progress" class="progress" aria-label="Слайды"></div>
+    </div>
+    <div class="controls-actions">
+      <button class="step" id="prev" type="button" disabled>Назад</button>
+      <button class="step step-next" id="next" type="button">Далее</button>
+    </div>
+  </footer>
+
+  <dialog id="contents" aria-labelledby="contents-title">
+    <div class="dialog-head">
+      <h2 id="contents-title">Оглавление</h2>
+      <button class="icon-button close-dialog" type="button" data-close aria-label="Закрыть"><span class="close-icon" aria-hidden="true"></span></button>
+    </div>
+    <ol class="chapter-list"></ol>
+    <button class="text-button" type="button" data-dialog="sources">Источники</button>
+  </dialog>
+  <dialog id="sources" aria-labelledby="sources-title">
+    <div class="dialog-head">
+      <h2 id="sources-title">Источники</h2>
+      <button class="icon-button close-dialog" type="button" data-close aria-label="Закрыть"><span class="close-icon" aria-hidden="true"></span></button>
+    </div>
+    <p class="source-note">Рисунки созданы по фотографиям и музейным материалам. Ссылки ведут к оригиналам.</p>
+    <div class="source-list"></div>
+  </dialog>
+</body>
+</html>

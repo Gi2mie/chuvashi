@@ -1,0 +1,100 @@
+#yazyk .alphabet-study {
+  display: grid;
+  gap: .7rem;
+  width: min(100%, 36rem);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+#yazyk .alphabet-instruction {
+  color: #f6c5ae;
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+#yazyk .alphabet-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .45rem;
+}
+
+#yazyk .alphabet-choices button {
+  display: grid;
+  place-items: center;
+  min-height: clamp(3.6rem, 10vh, 6.2rem);
+  padding: .1em .15em .18em;
+  border: 1px solid #a06e57;
+  border-radius: .24rem;
+  background: #39241e;
+  color: #ffe7d4;
+  font: 600 clamp(2.5rem, 5vw, 4.15rem)/1 var(--serif);
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+#yazyk .alphabet-choices button:hover { background: #523326; }
+
+#yazyk .alphabet-choices button[aria-pressed="true"] {
+  border-color: #ebb597;
+  background: #ebb597;
+  color: #2d1b16;
+}
+
+#yazyk .alphabet-choices button:focus-visible {
+  outline-color: #ffe0bd;
+  outline-offset: 2px;
+}
+
+#yazyk .alphabet-result {
+  display: grid;
+  align-items: center;
+  min-height: clamp(10rem, 30vh, 16rem);
+  padding: clamp(.85rem, 2.5vw, 1.75rem);
+  border: 1px solid #a06e57;
+  border-radius: .24rem;
+  background: linear-gradient(134deg, #483026, #38231f 75%);
+}
+
+#yazyk .alphabet-word {
+  color: #fff0dd;
+  font: 600 clamp(3.15rem, 6.9vw, 6.8rem)/1.06 var(--serif);
+}
+
+#yazyk .alphabet-word mark {
+  background: transparent;
+  color: #ffba92;
+  text-decoration: underline;
+  text-decoration-thickness: .035em;
+  text-underline-offset: .105em;
+}
+
+#yazyk .alphabet-translation {
+  margin-top: .35rem;
+  color: #fff0dd;
+  font-size: clamp(1.1rem, 1.9vw, 1.35rem);
+  font-weight: 700;
+}
+
+#yazyk .alphabet-phrase {
+  margin-top: .65rem;
+  color: #ead0bf;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion #yazyk .alphabet-example:not([hidden]) {
+    animation: alphabet-word-in .22s ease-out both;
+  }
+
+  @keyframes alphabet-word-in {
+    from { opacity: .2; translate: 0 .3rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (max-width: 680px) {
+  #yazyk .alphabet-study { margin-inline: 0; }
+  #yazyk .alphabet-word { font-size: clamp(3rem, 13vw, 5.2rem); }
+  #yazyk .alphabet-choices button { font-size: clamp(2.5rem, 9vw, 3.7rem); }
+  #yazyk .alphabet-result { min-height: 10rem; }
+}
