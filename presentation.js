@@ -18,6 +18,28 @@ document.querySelector("#total").textContent = slides.length;
 const formatIndex = index => String(index + 1).padStart(2, "0");
 const limitIndex = index => Math.max(0, Math.min(slides.length - 1, index));
 
+const exhibit = document.querySelector("#exhibit");
+const exhibitImage = exhibit.querySelector(".exhibit-image");
+const exhibitTitle = exhibit.querySelector("h2");
+const exhibitBody = exhibit.querySelector(".exhibit-body");
+const exhibitGroup = exhibit.querySelector(".exhibit-group");
+const exhibitSource = exhibit.querySelector(".exhibit-source");
+
+function openExhibit(button, { image, title, group, body, source }) {
+  exhibitImage.src = image.src;
+  exhibitImage.alt = image.alt;
+  exhibitTitle.textContent = title;
+  exhibitGroup.textContent = group;
+  exhibitBody.replaceChildren(...Array.from(body.childNodes, node => node.cloneNode(true)));
+  exhibitSource.hidden = !source;
+  if (source) exhibitSource.href = source;
+  else exhibitSource.removeAttribute("href");
+  button.focus({ preventScroll: true });
+  exhibit.showModal();
+  exhibit.querySelector(".exhibit-layout").scrollTop = 0;
+}
+
+
 slides.forEach((slide, index) => {
   const heading = slide.querySelector("h1, h2");
   const title = slide.dataset.title ?? heading.innerText.replace(/\s+/g, " ").trim();
@@ -37,14 +59,16 @@ slides.forEach((slide, index) => {
   chapterButton.dataset.go = index;
   number.textContent = formatIndex(index);
   number.setAttribute("aria-hidden", "true");
-  chapterButton.append(number, label);
+  chapterButton.append(number, title);
   chapter.append(chapterButton);
   chapters.append(chapter);
   chapterButtons.push(chapterButton);
 
-  const references = document.createElement("section");
-  const referenceTitle = document.createElement("h3");
-  referenceTitle.textContent = `${formatIndex(index)} · ${title}`;
+  const references = document.createElement("details");
+  references.name = "source-chapter";
+  const referenceTitle = document.createElement("summary");
+  const referenceNumber = number.cloneNode(true);
+  referenceTitle.append(referenceNumber, title);
   references.className = "source-entry";
   references.append(referenceTitle, slide.querySelector("template.refs").content.cloneNode(true));
   references.querySelectorAll("a").forEach(link => {
@@ -111,7 +135,13 @@ document.addEventListener("click", event => {
     button.closest("dialog")?.close();
     const dialog = document.getElementById(button.dataset.dialog);
     dialog.showModal();
-    if (dialog.id === "sources") dialog.scrollTop = 0;
+    if (dialog.id === "sources") {
+      const entry = sourceList.children[activeIndex];
+      entry.open = true;
+      entry.scrollIntoView({ block: "start" });
+    } else if (dialog.id === "contents") {
+      chapterButtons[activeIndex].scrollIntoView({ block: "nearest" });
+    }
   } else if ("close" in button.dataset) {
     button.closest("dialog")?.close();
   }

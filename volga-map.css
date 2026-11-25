@@ -131,55 +131,6 @@
 .city-pin:hover, .city-pin[aria-expanded="true"] { z-index: 1; }
 .city-pin:hover .city-pin-label, .city-pin[aria-expanded="true"] .city-pin-label { background: #f9e8c9; }
 
-.city-card {
-  position: absolute;
-  z-index: 3;
-  width: min(23rem, 90%);
-  max-height: calc(100% - 18px);
-  overflow: auto;
-  overscroll-behavior: contain;
-  scroll-margin-block: 2px;
-  border: 1px solid #8f7653;
-  border-radius: .28rem;
-  background: #f1e6d1;
-  color: #2f241b;
-  box-shadow: 0 .45rem 1.4rem #3f311b78;
-  color-scheme: light;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(7px) scale(.978);
-  transform-origin: center top;
-  pointer-events: none;
-}
-
-.motion .city-card {
-  transition: opacity .24s ease, transform .28s cubic-bezier(.22,.75,.16,1), visibility 0s linear .28s;
-}
-
-.city-card.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  pointer-events: auto;
-}
-
-.motion .city-card.is-open { transition-delay: 0s; }
-.city-card:focus-visible { outline: 2px solid #6b4a2c; outline-offset: 2px; }
-.city-card-image {
-  display: block;
-  width: 100%;
-  height: clamp(9rem, 23dvh, 10.75rem);
-  object-fit: contain;
-  background: #e5d7bd;
-}
-
-.city-card-text { display: grid; gap: .42rem; padding: .85rem 1rem .95rem; }
-.city-card h3 { font-family: var(--serif); font-size: 1.35rem; line-height: 1.17; }
-.city-card-fact { font-size: 1rem; line-height: 1.43; }
-.city-card a { color: #743d28; text-underline-offset: .16em; }
-.city-card a:focus-visible { outline-color: #6b4a2c; }
-.city-card-source { justify-self: start; font-size: .875rem; }
-
 @media (max-width: 820px) {
   .map-spread { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .map { height: clamp(24rem, 63dvh, 32rem); }
@@ -189,13 +140,8 @@
   .map { height: clamp(24rem, 55dvh, 28rem); }
   .city-pin-label { max-width: min(6.2rem, 32vw); font-size: .7rem; }
   .city-pin-sublabel { font-size: .67rem; }
-  .city-card-image { height: clamp(8rem, 20dvh, 8.5rem); }
-  .city-card-text { gap: .35rem; padding: .65rem .8rem .75rem; }
-  .city-card h3 { font-size: 1.2rem; }
-  .city-card-fact { font-size: .94rem; line-height: 1.35; }
 }
 
 @media (max-width: 360px) {
   .map { height: clamp(27rem, 59dvh, 30rem); }
-  .city-card-image { height: 7.75rem; }
 }

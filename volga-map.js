@@ -3,12 +3,6 @@ const mapFrame = mapSlide.querySelector(".map-frame");
 const mapCanvas = mapSlide.querySelector("#volga-map");
 const atlas = mapCanvas.getContext("2d");
 const pinLayer = mapSlide.querySelector(".city-pins");
-const cityCard = mapSlide.querySelector(".city-card");
-const cardImage = cityCard.querySelector("img");
-const cardTitle = cityCard.querySelector("h3");
-const cardFact = cityCard.querySelector(".city-card-fact");
-const cardSource = cityCard.querySelector(".city-card-source");
-
 const cities = [
   {
     name: "Чебоксары",
@@ -74,10 +68,6 @@ function mapPosition([lon, lat]) {
   ];
 }
 
-let activeCity = null;
-let cardMode = null;
-let closeTimer = 0;
-let restoringFocus = false;
 let mapProgress = 0;
 let mapRequest = 0;
 let mapWidth = 0;
@@ -94,8 +84,8 @@ cities.forEach(city => {
   button.style.insetInlineStart = `${x * 100}%`;
   button.style.top = `${y * 100}%`;
   button.setAttribute("aria-label", city.chuvash ? `${city.name}, ${city.chuvash}` : city.name);
-  button.setAttribute("aria-controls", cityCard.id);
-  button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-controls", "exhibit");
+  button.setAttribute("aria-haspopup", "dialog");
 
   const dot = document.createElement("span");
   dot.className = "city-pin-dot";
@@ -115,135 +105,26 @@ cities.forEach(city => {
   city.position = [x, y];
   city.revealAt = city.inland ? .96 : y;
 
-  let pointerType = "mouse";
-  button.addEventListener("pointerdown", event => { pointerType = event.pointerType; });
-  button.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") showCity(city, "hover");
-  });
-  button.addEventListener("pointerleave", event => {
-    if (event.pointerType === "mouse" && activeCity === city) scheduleClose();
-  });
-  button.addEventListener("focus", () => {
-    if (!restoringFocus && button.matches(":focus-visible")) showCity(city, "keyboard");
-  });
-  button.addEventListener("click", event => {
-    if (event.detail === 0) {
-      showCity(city, "keyboard");
-      requestAnimationFrame(() => {
-        if (activeCity === city && cardMode === "keyboard") cityCard.querySelector("a").focus({ preventScroll: true });
-      });
-    } else if (pointerType !== "mouse") {
-      if (activeCity === city && cardMode === "tap") closeCity();
-      else showCity(city, "tap");
+  button.addEventListener("click", () => {
+    const description = document.createElement("p");
+    description.textContent = city.fact;
+    if (city.person) {
+      const profile = document.createElement("a");
+      profile.href = city.person.url;
+      profile.target = "_blank";
+      profile.rel = "noopener noreferrer";
+      profile.textContent = city.person.name;
+      description.append(profile, city.person.continuation);
     }
+    openExhibit(button, {
+      image: { src: `assets/city-${city.image}-view.webp`, alt: city.alt },
+      title: city.chuvash ? `${city.name} · ${city.chuvash}` : city.name,
+      group: "Города Чувашии",
+      body: description,
+      source: city.source
+    });
   });
 });
-
-function positionCard() {
-  if (!activeCity) return;
-  const [fx, fy] = activeCity.position;
-  const x = fx * mapFrame.clientWidth;
-  const y = fy * mapFrame.clientHeight;
-  const panelWidth = cityCard.offsetWidth;
-  const panelHeight = Math.ceil(parseFloat(getComputedStyle(cityCard).height));
-  const width = mapFrame.clientWidth;
-  const height = mapFrame.clientHeight;
-  const edge = 9;
-  const gap = 23;
-  const below = height - y - gap - edge;
-  const above = y - gap - edge;
-  let left = x - panelWidth / 2;
-  let top = below >= panelHeight || below >= above ? y + gap : y - panelHeight - gap;
-
-  if (x + gap + panelWidth < width - edge || x - gap - panelWidth > edge) {
-    left = x + gap + panelWidth < width - edge ? x + gap : x - gap - panelWidth;
-    top = y - panelHeight * .36;
-  }
-
-  const viewport = mapSlide.parentElement.getBoundingClientRect();
-  const mapTop = mapFrame.getBoundingClientRect().top + mapFrame.clientTop;
-  const visibleTop = Math.max(edge, viewport.top - mapTop);
-  const visibleBottom = Math.min(height - edge, viewport.bottom - mapTop);
-  if (visibleTop < visibleBottom) {
-    top = Math.max(visibleTop, Math.min(visibleBottom - panelHeight, top));
-  }
-  cityCard.style.left = `${Math.max(edge, Math.min(width - panelWidth - edge, left))}px`;
-  cityCard.style.top = `${Math.max(edge, Math.min(height - panelHeight - edge, top))}px`;
-}
-
-function showCity(city, mode) {
-  clearTimeout(closeTimer);
-  cardMode = mode;
-  if (activeCity === city) return;
-  activeCity?.button.setAttribute("aria-expanded", "false");
-  activeCity = city;
-  city.button.setAttribute("aria-expanded", "true");
-  cardImage.src = `assets/city-${city.image}-view.webp`;
-  cardImage.alt = city.alt;
-  cardTitle.textContent = city.chuvash ? `${city.name} · ${city.chuvash}` : city.name;
-  cardFact.replaceChildren(city.fact);
-  if (city.person) {
-    const profile = document.createElement("a");
-    profile.href = city.person.url;
-    profile.target = "_blank";
-    profile.rel = "noopener noreferrer";
-    profile.textContent = city.person.name;
-    cardFact.append(profile, city.person.continuation);
-  }
-  cardSource.href = city.source;
-  cityCard.inert = false;
-  cityCard.setAttribute("aria-hidden", "false");
-  cityCard.classList.add("is-open");
-  positionCard();
-  if (mode !== "hover") cityCard.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-}
-
-function closeCity(returnFocus = false) {
-  clearTimeout(closeTimer);
-  if (!activeCity) return;
-  const button = activeCity.button;
-  activeCity = null;
-  cardMode = null;
-  button.setAttribute("aria-expanded", "false");
-  cityCard.classList.remove("is-open");
-  cityCard.inert = true;
-  cityCard.setAttribute("aria-hidden", "true");
-  if (returnFocus) {
-    restoringFocus = true;
-    button.focus({ preventScroll: true });
-    restoringFocus = false;
-  }
-}
-
-function scheduleClose() {
-  if (cardMode !== "hover") return;
-  clearTimeout(closeTimer);
-  closeTimer = setTimeout(() => {
-    if (activeCity && !activeCity.button.matches(":hover") && !cityCard.matches(":hover")) closeCity();
-  }, 160);
-}
-
-cityCard.addEventListener("pointerenter", () => clearTimeout(closeTimer));
-cityCard.addEventListener("pointerleave", scheduleClose);
-document.addEventListener("pointerdown", event => {
-  if (!event.target.closest(".city-card, .city-pin")) closeCity();
-});
-mapFrame.addEventListener("focusout", event => {
-  const destination = event.relatedTarget;
-  if (activeCity && cardMode === "keyboard" && !activeCity.button.contains(destination) && !cityCard.contains(destination)) {
-    closeCity();
-  }
-});
-mapFrame.addEventListener("keydown", event => {
-  if (event.key === "Escape" && activeCity) {
-    event.stopPropagation();
-    closeCity(true);
-  } else if (event.target.closest(".city-card")) {
-    event.stopPropagation();
-  }
-});
-new ResizeObserver(positionCard).observe(cityCard);
-mapSlide.parentElement.addEventListener("scroll", positionCard, { passive: true });
 
 function trace(path, points, closed = false) {
   points.forEach((point, index) => {
@@ -431,13 +312,11 @@ function fitMap() {
   riverPaint.addColorStop(.54, "#487c92");
   riverPaint.addColorStop(1, "#5c8c9e");
   paintMap(mapProgress);
-  positionCard();
 }
 
 function enterMap() {
   cancelAnimationFrame(mapRequest);
   if (!mapSlide.classList.contains("is-active")) {
-    closeCity();
     return;
   }
   const finish = 1 + cityEntrance;

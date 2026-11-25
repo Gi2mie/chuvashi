@@ -19,9 +19,8 @@ function showCostumeNote(note) {
 
 costumeSlide.querySelectorAll(".costume-note").forEach(note => {
   const button = note.querySelector("button");
-  let pointerType = "mouse";
+  button.setAttribute("aria-haspopup", "dialog");
 
-  button.addEventListener("pointerdown", event => { pointerType = event.pointerType; });
   button.addEventListener("pointerenter", event => {
     if (event.pointerType === "mouse") showCostumeNote(note);
   });
@@ -42,9 +41,20 @@ costumeSlide.querySelectorAll(".costume-note").forEach(note => {
   button.addEventListener("blur", () => {
     if (openCostumeNote === note && !note.matches(":hover")) showCostumeNote(null);
   });
-  button.addEventListener("click", event => {
-    if (event.detail === 0) showCostumeNote(note);
-    else if (pointerType !== "mouse") showCostumeNote(openCostumeNote === note ? null : note);
+  button.addEventListener("click", () => {
+    const figure = note.querySelector("figure");
+    const caption = figure.querySelector("figcaption");
+    const title = caption.querySelector("strong").textContent;
+    const body = document.createElement("p");
+    const description = caption.textContent.slice(title.length).trim().replace(/^[–—-]\s*/, "");
+    body.textContent = description.charAt(0).toLocaleUpperCase("ru") + description.slice(1);
+    showCostumeNote(null);
+    openExhibit(button, {
+      image: figure.querySelector("img"),
+      title,
+      group: note.classList.contains("dish-note") ? "Праздничный стол" : "Чувашский костюм",
+      body
+    });
   });
 });
 
