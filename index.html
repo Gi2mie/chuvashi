@@ -17,7 +17,7 @@
   <script src="map-geography.js" defer></script>
   <script src="volga-map.js" defer></script>
   <script src="costume-slide.js" defer></script>
-<link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="editorial.css">
   <link rel="stylesheet" href="dialogs.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
     </button>
     <div class="top-actions">
       <button class="text-button sources-trigger" type="button" data-dialog="sources">Источники</button>
-      <button class="icon-button fullscreen" type="button" aria-label="На весь экран" title="На весь экран">
+      <button class="icon-button fullscreen" type="button" aria-label="На весь экран" title="На весь экран (F)" aria-keyshortcuts="F">
         <span class="fullscreen-icon" aria-hidden="true"></span>
       </button>
       <button class="text-button contents-trigger" type="button" data-dialog="contents">
@@ -42,15 +42,16 @@
       <div class="cover">
         <img class="cover-visual media-reveal" src="assets/volga-illustration.webp" alt="Рисованный пейзаж Волги на закате" fetchpriority="high">
         <div class="cover-copy">
+          <p class="cover-location reveal">Среднее Поволжье</p>
           <h1 id="title-1" class="reveal">Чуваши</h1>
-          <p class="cover-subtitle reveal">История и культура Чувашии</p>
+          <p class="cover-subtitle reveal">История, язык и культура</p>
         </div>
         <div class="cover-footer">
-          <button class="primary reveal" type="button" data-go="1">Начать просмотр</button>
           <p class="cover-byline reveal">
             <strong>Махитаров Руслан</strong>
             <span>Н-АТП-б-о-26-1</span>
           </p>
+          <button class="primary reveal" type="button" data-go="1">Начать просмотр</button>
         </div>
       </div>
       <template class="refs">
@@ -63,8 +64,8 @@
       <div class="spread map-spread">
         <div class="copy">
           <p class="eyebrow reveal">География</p>
-          <h2 id="title-2" class="reveal">Где живут<br>чуваши</h2>
-          <p class="body-copy reveal">Чебоксары, по-чувашски <strong lang="cv">Шупашкар</strong>, – столица Чувашии на Волге. Новочебоксарск известен ГЭС, Канаш – железнодорожным узлом, а Мариинский Посад – купеческой историей.</p>
+          <h2 id="title-2" class="reveal">Где живут чуваши</h2>
+          <p class="body-copy reveal">Чуваши живут в Чувашии, Татарстане, Башкортостане и других регионах России. Столица Чувашии на Волге – Чебоксары, по-чувашски <strong lang="cv">Шупашкар</strong>.</p>
           <div class="stat reveal">
             <strong>1,07 <small>млн</small></strong>
             <span>жителей России назвали себя чувашами по переписи, проведённой в 2021 году.</span>
@@ -78,14 +79,15 @@
           <figcaption>
             <span>Северная и центральная Чувашия · <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></span>
             <span class="map-instructions" id="map-instructions">
-              <span class="map-instructions-pointer">Выберите город, чтобы открыть иллюстрацию</span>
-              <span class="map-instructions-touch">Коснитесь точки на карте</span>
+              <span class="map-instructions-pointer">Нажмите на город, чтобы открыть карточку</span>
+              <span class="map-instructions-touch">Коснитесь города, чтобы открыть карточку</span>
             </span>
           </figcaption>
         </figure>
       </div>
       <template class="refs">
         <a href="https://gcheb.cap.ru/about/istoricheskaya-spravka">Администрация Чебоксар · Историческая справка</a>
+        <a href="https://nasledie.nbchr.ru/etnos/chuvashi/">Национальная библиотека Чувашии · Расселение чувашей</a>
         <a href="https://rosstat.gov.ru/vpn/2020/Tom5_Nacionalnyj_sostav_i_vladenie_yazykami">Росстат · Итоги переписи, том 5, таблица 1</a>
         <a href="https://www.geoboundaries.org/api/current/gbOpen/RUS/ADM1/">Границы · geoBoundaries / © OpenStreetMap contributors</a>
         <a href="https://www.openstreetmap.org/copyright">Лицензия административных границ · ODbL</a>
@@ -110,8 +112,8 @@
         <div class="history-copy">
           <p class="eyebrow reveal">Среднее Поволжье</p>
           <h2 id="title-4" class="reveal">На берегах Волги и Камы</h2>
-          <p class="body-copy reveal">В Средние века по Волге и Каме шли торговые пути Волжской Булгарии. По одной из основных научных версий, чувашский народ сформировался при участии волжских булгар и местного населения Поволжья.</p>
-          
+          <p class="body-copy reveal">В Средние века по Волге и Каме шли торговые пути Волжской Булгарии.</p>
+          <p class="body-copy reveal">По одной из основных научных версий, чувашский народ сформировался при участии волжских булгар и местного населения Поволжья.</p>
         </div>
       </div>
       <template class="refs">
@@ -122,13 +124,30 @@
       </template>
     </section>
 
-    <section class="slide paper editorial" id="respublika" aria-labelledby="respublika-title" data-topic="Автономия"><div class="editorial-inner"><p class="eyebrow">Автономия</p><h2 id="respublika-title">Как появилась республика</h2><ol class="yearline"><li><b>1920</b><span>24 июня</span>Чувашская автономная область</li><li><b>1925</b><span>21 апреля</span>Чувашская АССР</li><li><b>1992</b><span>13 февраля</span>Чувашская Республика</li></ol></div><template class="refs"><a href="https://docs.historyrussia.org/ru/indexes/values/57891">Исторические документы · Область и АССР</a><a href="https://calendar.nbchr.ru/">Национальная библиотека Чувашии · Календарь памятных дат</a></template></section>
+    <section class="slide paper editorial republic" id="respublika" aria-labelledby="respublika-title" data-topic="Автономия">
+      <div class="editorial-inner">
+        <div class="republic-heading reveal">
+          <p class="eyebrow">Автономия</p>
+          <h2 id="respublika-title">Как появилась республика</h2>
+        </div>
+        <ol class="yearline" aria-label="Названия и статусы Чувашии">
+          <li><time datetime="1920-06-24"><b>1920</b><span>24 июня</span></time><p>Чувашская автономная область</p></li>
+          <li><time datetime="1925-04-21"><b>1925</b><span>21 апреля</span></time><p>Чувашская <abbr title="Автономная Советская Социалистическая Республика">АССР</abbr></p></li>
+          <li><time datetime="1990-10-24"><b>1990</b><span>24 октября</span></time><p>Чувашская <abbr title="Советская Социалистическая Республика">ССР</abbr></p></li>
+          <li><time datetime="1992-02-13"><b>1992</b><span>13 февраля</span></time><p>Чувашская Республика</p></li>
+        </ol>
+      </div>
+      <template class="refs">
+        <a href="https://docs.historyrussia.org/ru/indexes/values/57891">Исторические документы · Область и АССР</a>
+        <a href="https://chuvashia100let.nbchr.ru/o-prazdnovanii/">Национальная библиотека Чувашии · Летопись столетия</a>
+      </template>
+    </section>
     <section class="slide red" id="yazyk" aria-labelledby="title-3" data-topic="Язык">
       <div class="spread alphabet-spread">
         <div class="copy">
           <h2 id="title-3" class="reveal">Чувашский язык</h2>
-          <p class="body-copy reveal">Чувашский – единственный живой язык булгарской ветви тюркских языков. В республике он имеет статус государственного наравне с русским.</p>
-          <p class="body-copy reveal"><strong lang="cv">Чӑваш чӗлхи</strong> означает «чувашский язык». Уже в этих двух словах встречаются <strong lang="cv">ӑ</strong> и <strong lang="cv">ӗ</strong> – две из четырёх букв, которых нет в русском алфавите.</p>
+          <p class="body-copy reveal">Чувашский – единственный живой язык булгарской ветви тюркских языков. В Чувашии он государственный наравне с русским.</p>
+          <p class="body-copy reveal">В словах <strong lang="cv">Чӑваш чӗлхи</strong> («чувашский язык») есть две буквы, которых нет в русском алфавите. Всего таких букв четыре.</p>
         </div>
         <div class="alphabet-study media-reveal">
           <p class="alphabet-instruction" id="alphabet-instruction">Выберите букву, чтобы увидеть пример</p>
@@ -142,22 +161,22 @@
             <div class="alphabet-example" id="letter-a">
               <p class="alphabet-word" lang="cv"><mark>ӑ</mark>ш<mark>ӑ</mark></p>
               <p class="alphabet-translation">тёплый</p>
-              <p class="alphabet-phrase"><span lang="cv">ӑшӑ кун</span> – тёплый день</p>
+              <p class="alphabet-phrase"><span lang="cv"><mark>ӑ</mark>ш<mark>ӑ</mark> кун</span> – тёплый день</p>
             </div>
             <div class="alphabet-example" id="letter-e" hidden>
               <p class="alphabet-word" lang="cv"><mark>ӗ</mark>м<mark>ӗ</mark>р</p>
               <p class="alphabet-translation">век</p>
-              <p class="alphabet-phrase"><span lang="cv">вӑтам ӗмӗрсем</span> – Средние века</p>
+              <p class="alphabet-phrase"><span lang="cv">вӑтам <mark>ӗ</mark>м<mark>ӗ</mark>рсем</span> – Средние века</p>
             </div>
             <div class="alphabet-example" id="letter-s" hidden>
               <p class="alphabet-word" lang="cv"><mark>ҫ</mark>ӑлтӑр</p>
               <p class="alphabet-translation">звезда</p>
-              <p class="alphabet-phrase"><span lang="cv">ҫӑлтӑрлӑ ҫӗр</span> – звёздная ночь</p>
+              <p class="alphabet-phrase"><span lang="cv"><mark>ҫ</mark>ӑлтӑрлӑ <mark>ҫ</mark>ӗр</span> – звёздная ночь</p>
             </div>
             <div class="alphabet-example" id="letter-u" hidden>
               <p class="alphabet-word" lang="cv"><mark>ӳ</mark>с</p>
               <p class="alphabet-translation">расти</p>
-              <p class="alphabet-phrase"><span lang="cv">ӳссе кай</span> – разрастись</p>
+              <p class="alphabet-phrase"><span lang="cv"><mark>ӳ</mark>ссе кай</span> – разрастись</p>
             </div>
           </div>
         </div>
@@ -179,12 +198,18 @@
           <p class="eyebrow reveal">Письменность</p>
           <p class="primer-year reveal"><time datetime="1872">1872</time></p>
           <h2 id="title-5" class="reveal">Школа и букварь</h2>
-          <p class="body-copy reveal">Иван Яковлев и его соавторы создали азбуку на основе кириллицы. В 1872 году в Казани вышел их букварь.</p>
-          <p class="body-copy reveal">Найдите на странице слово <strong lang="cv">ура</strong> — «нога». С него начинается упражнение.</p>
+          <p class="body-copy reveal">Иван Яковлев и его соавторы создали азбуку на основе кириллицы. Их букварь напечатали в Казани.</p>
+          <div class="primer-word reveal">
+            <span class="primer-crop" aria-hidden="true"></span>
+            <p><strong lang="cv">Ура</strong> – «нога» по-чувашски. С этого слова начинается упражнение.</p>
+          </div>
         </div>
         <figure class="primer-sheet media-reveal">
-          <img src="assets/yakovlev-primer-page.webp" alt="Страница чувашского букваря 1872 года с первыми упражнениями для чтения" width="918" height="1490" loading="lazy">
-          <figcaption>Лист с упражнениями · Национальная библиотека Чувашии</figcaption>
+          <button class="primer-preview" type="button" data-dialog="primer-view" aria-label="Увеличить страницу">
+            <img src="assets/yakovlev-primer-page.webp" alt="" width="918" height="1490" loading="lazy">
+            <span class="primer-zoom">Увеличить страницу</span>
+          </button>
+          <figcaption>Фрагмент букваря · Национальная библиотека Чувашии</figcaption>
         </figure>
       </div>
       <template class="refs">
@@ -196,14 +221,19 @@
 
     <section class="slide photo-slide festival" id="akatuy" aria-labelledby="title-8" data-topic="Праздник">
       <div class="feature">
-        <img src="assets/akatuy-illustration.webp" alt="Рисунок участников чувашского праздника Акатуй" class="feature-img media-reveal" loading="lazy">
+        <img src="assets/akatuy-illustration.webp" alt="Участницы Акатуя в вышитых рубахах и головных уборах" class="feature-img media-reveal" loading="lazy">
         <div class="feature-copy">
           <p class="eyebrow reveal">Праздник</p>
           <h2 id="title-8" class="reveal">Акатуй</h2>
-          <p class="body-copy reveal">С завершением весенних полевых работ связан чувашский праздник <strong>Акатуй</strong>. Сегодня на нём звучат песни, проходят народные игры и состязания, а гостей знакомят с блюдами чувашской кухни.</p>
+          <p class="festival-meaning reveal">Праздник пахоты</p>
+          <dl class="festival-notes reveal">
+            <div><dt>Традиция</dt><dd>После весеннего сева собирались на скачки и борьбу.</dd></div>
+            <div><dt>Сегодня</dt><dd>На Акатуе выступают в чувашских костюмах, проводят игры и угощают гостей.</dd></div>
+          </dl>
         </div>
       </div>
       <template class="refs">
+        <a href="https://chuvenc.ru/show_Publication/255">Чувашская энциклопедия · Акатуй</a>
         <a href="https://chnmuseum.ru/wp-content/uploads/2022/08/almanac_2020.pdf#page=178">Чувашский национальный музей · Этнографическое исследование Акатуя</a>
         <a href="https://zivil.cap.ru/press_center/publications/2022/07/12/v-civiljske-posle-dvuhletnego-pereriva-otgremela-t">Районный Акатуй в Цивильске</a>
         <a href="https://chuvdram.ru/xiii-vsechuvashskij-akatuj-prazdnik-naczionalnyh-tradiczij-i-edineniya-chuvashskogo-naroda/">Фото с Акатуя 2024 года · Чувашский академический драматический театр</a>
@@ -213,7 +243,7 @@
 
     <section class="slide costume" id="vyshivka" aria-labelledby="title-6" data-topic="Костюм и угощения">
       <div class="costume-scene">
-        <img class="costume-setting" src="assets/akatuy-setting.webp" width="1672" height="941" alt="Люди в чувашских костюмах поют и танцуют на Акатуе" loading="lazy">
+        <img class="costume-setting" src="assets/akatuy-setting.webp" width="1672" height="941" alt="Поляна над Волгой. Между берёзами развешаны вышитые полотенца." loading="lazy">
         <div class="costume-heading">
           <p class="eyebrow">На Акатуе</p>
           <h2 id="title-6">Костюм и угощения</h2>
@@ -225,10 +255,10 @@
             </div>
             <div class="costume-note note-keske">
               <svg class="costume-arrow" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M2 6 C37 -6 67 7 97 44 M83 37 L97 44 L95 31"></path>
+                <path d="M2 6 H48 L100 48"></path>
               </svg>
               <svg class="costume-arrow costume-arrow-tall" viewBox="0 0 60 150" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M4 2 C6 54 11 117 58 147 M43 143 L58 147 L55 135"></path>
+                <path d="M4 2 V115 L60 150"></path>
               </svg>
               <button class="costume-trigger" type="button" aria-expanded="false" aria-controls="detail-keske">Рассмотреть узор</button>
               <figure class="costume-popup" id="detail-keske" aria-hidden="true">
@@ -243,7 +273,7 @@
             </div>
             <div class="costume-note note-tukhya">
               <svg class="costume-arrow" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M98 40 C60 51 29 34 3 4 M16 11 L3 4 L5 17"></path>
+                <path d="M98 40 H52 L0 0"></path>
               </svg>
               <button class="costume-trigger" type="button" aria-expanded="false" aria-controls="detail-tukhya">Рассмотреть тухью</button>
               <figure class="costume-popup" id="detail-tukhya" aria-hidden="true">
@@ -300,15 +330,49 @@
       </template>
     </section>
 
-    <section class="slide charcoal editorial" id="kosmos" aria-labelledby="kosmos-title" data-topic="Андриян Николаев"><div class="editorial-inner"><p class="eyebrow">Андриян Николаев</p><h2 id="kosmos-title">Из Шоршел в космос</h2><div class="flight"><div><b>4</b><span>суток на орбите</span></div><p><strong>«Восток-3»</strong><br>11–15 августа 1962 года<br><br>Десять лет спустя в родном селе космонавта открылся музей.</p></div></div><template class="refs"><a href="https://www.nbchr.ru/images/nb/docs/ellib/syny3.pdf">Национальная библиотека Чувашии · Андриян Николаев</a><a href="https://visitvolga.ru/things-to-do/museums/cosmos-memorial-nikolaev/">Мемориальный комплекс в Шоршелах</a></template></section>
+    <section class="slide charcoal editorial spaceflight" id="kosmos" aria-labelledby="kosmos-title" data-topic="Андриян Николаев">
+      <div class="spaceflight-inner">
+        <div class="flight-copy">
+          <p class="eyebrow reveal">Андриян Николаев</p>
+          <h2 class="reveal" id="kosmos-title">Из Шоршел в космос</h2>
+          <p class="flight-date reveal">11–15 августа 1962 года</p>
+          <p class="body-copy reveal">На корабле «Восток-3» Андриян Николаев облетел Землю 64 раза.</p>
+          <dl class="flight-duration reveal" aria-label="Продолжительность полёта">
+            <div><dt>Суток</dt><dd>3</dd></div>
+            <div><dt>Часа</dt><dd>22</dd></div>
+            <div><dt>Минуты</dt><dd>22</dd></div>
+          </dl>
+          <p class="body-copy reveal">В 1972 году в Шоршелах, родном селе Николаева, открылся музей космонавтики.</p>
+        </div>
+        <figure class="flight-exhibit media-reveal">
+          <div class="stamp-mount">
+            <img src="assets/nikolaev-stamp.jpg" width="486" height="340" loading="lazy" alt="Советская почтовая марка с портретом Андрияна Николаева к полёту «Востока-3»">
+          </div>
+          <figcaption><strong>Марка с портретом Андрияна Николаева</strong><br>Почта СССР, 1962 год. Художник И. Л. Левин.</figcaption>
+        </figure>
+      </div>
+      <template class="refs">
+        <a href="https://kosmos-memorial.ru/news/godovshhina-pervogo-gruppovogo-kosmicheskogo-poleta-korablej-vostok-3-i-vostok-4/">Мемориальный комплекс им. А. Г. Николаева · Полёт «Востока-3»</a>
+        <a href="https://www.nbchr.ru/images/nb/docs/ellib/syny3.pdf">Национальная библиотека Чувашии · Андриян Николаев</a>
+        <a href="https://visitvolga.ru/things-to-do/museums/cosmos-memorial-nikolaev/">Мемориальный комплекс в Шоршелах</a>
+        <a href="https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1962_CPA_2729_stamp_(First_%27Team%27_Manned_Space_Flight._Soviet_Cosmonauts_Commemoration._Portrait_of_Andriyan_Nikolayev).jpg">Почта СССР · Марка работы И. Л. Левина, общественное достояние</a>
+      </template>
+    </section>
     <section class="slide photo-slide theater" id="narspi" aria-labelledby="title-10" data-topic="Театр">
-      <div class="feature">
-        <img src="assets/narspi-illustration.webp" alt="Рисунок сцены из спектакля «Нарспи»" class="feature-img media-reveal" loading="lazy">
-        <div class="feature-copy">
-          <p class="eyebrow reveal">Театр</p>
+      <div class="theatre-spread">
+        <figure class="theatre-scene media-reveal">
+          <img src="assets/narspi-illustration.webp" width="1672" height="941" alt="Девушка протягивает руку к юноше на сцене спектакля «Нарспи»" loading="lazy">
+          <figcaption>«Нарспи». Иллюстрация по фотографии спектакля</figcaption>
+        </figure>
+        <div class="theatre-program">
+          <p class="eyebrow reveal">Театр · «Нарспи»</p>
           <h2 id="title-10" class="reveal">Чувашский со сцены</h2>
-          <p class="body-copy reveal"><strong>1908 · Поэма.</strong> Нарспи любит Сетнера. Её семья выбирает ей другого мужа.</p>
-          <p class="body-copy reveal"><strong>2025 · Спектакль.</strong> В театре имени Константина Иванова герои говорят на чувашском.</p>
+          <p class="body-copy reveal">В поэме Константина Иванова Нарспи любит Сетнера, но родные выдают её за другого.</p>
+          <ol class="theatre-dates reveal" aria-label="История «Нарспи»">
+            <li><time datetime="1908">1908</time><span>Первое издание поэмы</span></li>
+            <li><time datetime="1922">1922</time><span>Первая постановка</span></li>
+            <li><time datetime="2025">2025</time><span>Новый спектакль на чувашском языке в театре имени Иванова</span></li>
+          </ol>
         </div>
       </div>
       <template class="refs">
@@ -320,17 +384,17 @@
       </template>
     </section>
 
-    <section class="slide paper" id="perehod" aria-labelledby="title-11" data-topic="Современное искусство">
-      <div class="spread reverse">
-        <div class="copy">
-          <p class="eyebrow reveal">Чувашия сегодня</p>
+    <section class="slide paper art-gallery" id="perehod" aria-labelledby="title-11" data-topic="Современное искусство">
+      <div class="gallery-spread">
+        <div class="gallery-copy">
+          <p class="eyebrow reveal">Чебоксары, 2026</p>
           <h2 id="title-11" class="reveal">Традиции в искусстве</h2>
-          <p class="body-copy reveal">На выставке «Переход» в Чебоксарах пять художниц обратились к чувашским обрядам и преданиям.</p>
-          <p class="body-copy reveal">Екатерина Волкова изобразила Млечный Путь с помощью зеркальных деталей.</p>
+          <p class="body-copy reveal">На выставке «Переход» пять художниц по-своему рассказали о рождении, свадьбе и смене времён года.</p>
+          <p class="gallery-example reveal">В работе Екатерины Волковой зеркальные детали складываются в Млечный Путь.</p>
         </div>
-        <figure class="plate exhibition media-reveal">
-          <img src="assets/perehod-illustration.webp" alt="Иллюстрация по фотографии экспоната выставки «Переход»" loading="lazy">
-          <figcaption>Иллюстрация по фотографии с выставки «Переход»</figcaption>
+        <figure class="gallery-work media-reveal">
+          <img src="assets/perehod-illustration.webp" width="1535" height="1025" alt="Красный контур звезды и зеркальные грани на тёмной фактурной поверхности" loading="lazy">
+          <figcaption><strong>Музей чувашской вышивки</strong><span>Иллюстрация по фотографии с выставки «Переход»</span></figcaption>
         </figure>
       </div>
       <template class="refs">
@@ -372,14 +436,14 @@
       <button class="icon-button close-dialog" type="button" data-close aria-label="Закрыть"><span class="close-icon" aria-hidden="true"></span></button>
     </div>
     <div class="catalog-scroll"><ol class="chapter-list"></ol></div>
-    <div class="catalog-footer"><button class="catalog-link" type="button" data-dialog="sources">Источники <span aria-hidden="true">→</span></button></div>
+    <div class="catalog-footer"><button class="catalog-link" type="button" data-dialog="sources">Источники</button></div>
   </dialog>
   <dialog id="sources" aria-labelledby="sources-title">
     <div class="dialog-head">
       <h2 id="sources-title">Источники</h2>
       <button class="icon-button close-dialog" type="button" data-close aria-label="Закрыть"><span class="close-icon" aria-hidden="true"></span></button>
     </div>
-    <div class="catalog-scroll"><p class="source-note">Рисунки созданы по фотографиям и музейным материалам. Ссылки ведут к оригиналам.</p>
+    <div class="catalog-scroll"><p class="source-note">Для иллюстраций использованы фотографии и музейные материалы. Пейзаж на слайде «Костюм и угощения» создан в ImageGen.</p>
     <div class="source-list"></div></div>
   </dialog>
   <dialog id="exhibit" aria-labelledby="exhibit-title">
@@ -391,6 +455,17 @@
         <h2 id="exhibit-title"></h2>
         <p class="exhibit-body"></p>
         <a class="exhibit-source" target="_blank" rel="noopener noreferrer">Источник <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="primer-view" aria-labelledby="primer-view-title">
+    <div class="reader-head">
+      <h2 id="primer-view-title">Страница букваря 1872 года</h2>
+      <button type="button" class="icon-button close-dialog" data-close aria-label="Закрыть"><span class="close-icon" aria-hidden="true"></span></button>
+    </div>
+    <div class="reader-scroll" tabindex="0" aria-label="Увеличенная страница букваря с прокруткой">
+      <div class="reader-page">
+        <img src="assets/yakovlev-primer-page.webp" width="918" height="1490" alt="В начале упражнения выделено слово «ура». Ниже слово разбито на буквы и слоги." loading="lazy">
       </div>
     </div>
   </dialog>

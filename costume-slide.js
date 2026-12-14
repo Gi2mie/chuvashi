@@ -21,8 +21,19 @@ costumeSlide.querySelectorAll(".costume-note").forEach(note => {
   const button = note.querySelector("button");
   button.setAttribute("aria-haspopup", "dialog");
 
-  button.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") showCostumeNote(note);
+  // Wait for the mouse to move over an item. Changing slides under a still cursor
+  // should not cover the new scene with a preview.
+  let previewTimer;
+  button.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || previewTimer || openCostumeNote === note) return;
+    previewTimer = setTimeout(() => {
+      previewTimer = null;
+      if (button.matches(":hover") && !document.querySelector("dialog[open]")) showCostumeNote(note);
+    }, 180);
+  });
+  button.addEventListener("pointerleave", () => {
+    clearTimeout(previewTimer);
+    previewTimer = null;
   });
   note.addEventListener("pointerenter", () => {
     if (openCostumeNote === note) clearTimeout(costumeCloseTimer);
@@ -61,6 +72,7 @@ costumeSlide.querySelectorAll(".costume-note").forEach(note => {
 document.addEventListener("pointerdown", event => {
   if (openCostumeNote && !openCostumeNote.contains(event.target)) showCostumeNote(null);
 });
+document.addEventListener("fullscreenchange", () => showCostumeNote(null));
 costumeSlide.addEventListener("keydown", event => {
   if (event.key === "Escape" && openCostumeNote) showCostumeNote(null);
 });

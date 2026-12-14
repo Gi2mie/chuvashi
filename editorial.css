@@ -1,1 +1,397 @@
-.editorial-inner{width:min(1120px,88vw);margin:auto}.editorial h2{max-width:18ch}.yearline{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;list-style:none;padding:0;margin:5vh 0 0}.yearline li{border-top:3px solid #9b322e;padding:.6em 0;font-size:clamp(17px,2vw,32px)}.yearline b,.flight b{display:block;font-family:Georgia,serif;font-weight:400;line-height:1.1}.yearline b{font-size:clamp(36px,6vw,92px);color:#98352e}.yearline span{display:block;font-size:.7em;margin:.5em 0 1.4em}.flight{display:flex;gap:9%;align-items:center;margin-top:3vh}.flight>div{border-right:1px solid #aa9984;padding-right:8%}.flight b{font-size:clamp(80px,13vw,190px);color:#edc78f}.flight span,.flight p{font-size:clamp(18px,2vw,32px)}.flight strong{font-size:1.4em}.editorial{display:flex}@media(max-width:600px){.yearline{display:block;margin-top:1rem}.yearline li{display:grid;grid-template-columns:4.2rem 1fr;align-items:center;column-gap:1rem}.yearline b{grid-row:span 2}.yearline span{margin:0}.flight{gap:5%}.editorial h2{font-size:clamp(36px,9vw,54px)}}
+/* Opening spread on the Volga. */
+.cover {
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-block: clamp(1.5rem, 5.5vh, 4rem);
+}
+
+.cover::before {
+  background:
+    linear-gradient(90deg, #1c1714f2, #251b15cc 24%, #281e1761 52%, transparent 78%),
+    linear-gradient(0deg, #20150fbe, transparent 35%);
+}
+
+.cover-copy { padding-top: 0; }
+.cover-copy h1 { line-height: 1.12; }
+
+.cover-location {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: #ffe6c8;
+  font-size: clamp(.92rem, 1.3vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.cover-location::before {
+  content: "";
+  width: 2.5rem;
+  border-top: 2px solid #e6ab85;
+}
+
+.cover-subtitle { margin-top: .45rem; }
+.cover-footer {
+  align-items: flex-end;
+  border-top: 1px solid #ffe6ca73;
+  padding-top: clamp(.8rem, 2.2vh, 1.4rem);
+}
+.cover-byline { justify-self: start; text-align: left; }
+.cover-byline strong { font-size: clamp(1.05rem, 1.65vw, 1.42rem); }
+.cover-byline span { font-size: 1rem; }
+.cover .primary { background: #f5cf9f; color: #24190e; }
+.cover .primary:hover { background: #ffe4be; }
+
+/* A light paper timeline separates the two illustrated history slides. */
+.republic {
+  --surface: #f3e8d4;
+  --text: #30231e;
+  --label: #823b2c;
+}
+.editorial-inner {
+  width: 100%;
+  max-width: 100rem;
+  margin: auto;
+  padding: clamp(2rem, 5.4vh, 4.5rem) var(--pad);
+}
+.republic-heading h2 { max-width: 18ch; }
+.yearline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  list-style: none;
+  padding: 0;
+  margin: clamp(2rem, 6vh, 4.8rem) 0 0;
+}
+.yearline li {
+  position: relative;
+  padding: clamp(1.15rem, 2.75vh, 2rem) 1.2rem 0 0;
+  border-top: 1px solid #a07358;
+}
+.yearline li::before {
+  content: "";
+  position: absolute;
+  top: -.26rem;
+  left: .1rem;
+  width: .48rem;
+  height: .48rem;
+  transform: rotate(45deg);
+  background: #934a35;
+}
+.yearline time { display: flex; flex-direction: column; gap: .5rem; }
+.yearline abbr { text-decoration: none; }
+.yearline b {
+  color: #86422f;
+  font: 500 clamp(2.9rem, 5.1vw, 5.9rem)/1 var(--serif);
+  letter-spacing: -.06em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.yearline time span { color: #57443a; font-size: clamp(.95rem, 1.3vw, 1.2rem); }
+.yearline li p {
+  max-width: 17ch;
+  margin-top: clamp(.8rem, 2.2vh, 1.45rem);
+  font-size: clamp(1.13rem, 1.7vw, 1.8rem);
+  line-height: 1.25;
+}
+
+/* The stamp is shown with its edges intact, like an object on a display mount. */
+.spaceflight {
+  --surface: #211c19;
+  --label: #edb78c;
+}
+.spaceflight-inner {
+  width: 100%;
+  min-height: 100%;
+  display: grid;
+  align-content: center;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(1.5rem, 4.5vh, 4rem) var(--pad);
+  max-width: 104rem;
+  margin: auto;
+}
+.flight-copy { max-width: 33rem; }
+.spaceflight h2 {
+  max-width: 12ch;
+  font-size: clamp(2.65rem, min(6.2vw, 10.2svh), 6.7rem);
+  text-wrap: balance;
+}
+.flight-date {
+  margin-top: clamp(1.2rem, 3.7vh, 2.4rem);
+  padding-top: .65rem;
+  border-top: 1px solid #856a52;
+  color: #f2c9a1;
+  font-size: clamp(1.15rem, 1.75vw, 1.65rem);
+  font-weight: 700;
+}
+.flight-copy .body-copy { margin-top: .7rem; }
+.flight-duration {
+  display: flex;
+  width: min(100%, 25rem);
+  gap: clamp(.65rem, 2vw, 2rem);
+  margin: clamp(1rem, 3svh, 2rem) 0;
+  color: #f5c89c;
+}
+.flight-duration div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .2rem;
+  flex: 1;
+}
+.flight-duration div + div {
+  padding-left: clamp(1rem, 2.5vw, 2.55rem);
+  border-left: 1px solid #856a52;
+}
+.flight-duration dd {
+  margin: 0;
+  font: 550 clamp(2.35rem, min(4.3vw, 6.6svh), 4.5rem)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.04em;
+}
+.flight-duration dt {
+  font-size: clamp(1rem, 1.35vw, 1.33rem);
+  text-transform: lowercase;
+  color: #fff5e7;
+}
+.flight-exhibit { min-width: 0; }
+.stamp-mount {
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3.4vw, 3.6rem);
+  background: #dacbb1;
+}
+.stamp-mount img {
+  display: block;
+  width: 100%;
+  max-width: 35rem;
+  height: auto;
+  max-height: 47vh;
+  object-fit: contain;
+}
+.flight-exhibit figcaption {
+  margin-top: .7rem;
+  color: #e3ceba;
+  font-weight: 400;
+  font-size: clamp(.9rem, 1.25vw, 1.14rem);
+  line-height: 1.4;
+}
+
+.flight-exhibit figcaption strong { color: var(--ink); }
+
+/* The dark edge of the stage holds the type while the actors remain in the light. */
+.theatre-spread {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  background: #181119;
+}
+.theatre-program {
+  align-self: center;
+  width: clamp(18rem, 30vw, 35rem);
+  max-width: calc(100% - 2 * var(--pad));
+  margin-left: var(--pad);
+  padding-block: clamp(1.4rem, 5svh, 4rem);
+}
+.theatre-program h2 { font-size: clamp(2.7rem, min(5.2vw, 10svh), 6rem); }
+.theatre-program .body-copy { margin-top: 1.1rem; }
+.theatre-dates {
+  list-style: none;
+  padding: 0;
+  margin: clamp(1.1rem, 3.2svh, 2.3rem) 0 0;
+}
+.theatre-dates li {
+  display: grid;
+  grid-template-columns: 3.6em minmax(0, 1fr);
+  align-items: baseline;
+  gap: .5rem;
+  padding: .45em 0;
+  border-top: 1px solid #6d5551;
+  color: #f4e7d8;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.35;
+}
+.theatre-dates time {
+  font: 600 1.25em/1 var(--serif);
+  color: #f3bc95;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.theatre-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #151119;
+}
+.theatre-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #19121af5 0%, #1a131be8 19%, #1a131bc2 29%, #1a131b20 45%, transparent 58%),
+    linear-gradient(0deg, #120d1575, transparent 24%);
+}
+.theatre-scene img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 32% 39%;
+}
+@media (min-width: 961px), (min-width: 721px) and (orientation: landscape) {
+  .theatre-scene img { left: 8%; width: 92%; }
+  .theatre-scene::after {
+    background: linear-gradient(90deg, #19121a 9%, #1a131bea 21%, #1a131bac 34%, transparent 49%),
+      linear-gradient(0deg, #120d15a3, transparent 24%);
+  }
+}
+.theatre-scene figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+  max-width: 55%;
+  color: #f8eddd;
+  text-align: right;
+  text-shadow: 0 1px 4px #110d13;
+  padding: .6rem var(--pad) 1rem;
+  font-size: clamp(.9rem, 1.1vw, 1rem);
+  font-weight: 400;
+}
+
+/* A warm gallery wall gives the dark textile and red stitching a clear edge. */
+.art-gallery {
+  --surface: #eee4d4;
+  --text: #31261f;
+  --label: #863f2d;
+}
+.gallery-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-areas: "work label";
+  min-height: 100%;
+  width: 100%;
+  max-width: 106rem;
+  margin: auto;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(1.5rem, 4.5svh, 4rem) var(--pad);
+}
+.gallery-copy { grid-area: label; }
+.gallery-copy h2 { font-size: clamp(3rem, min(5.4vw, 11svh), 6.1rem); }
+.gallery-example {
+  margin-top: clamp(1.2rem, 3.2svh, 2.2rem);
+  padding-top: .85rem;
+  border-top: 1px solid #af9784;
+  font: 500 clamp(1.35rem, 2.3vw, 2.35rem)/1.25 var(--serif);
+  color: #7e3828;
+}
+.gallery-work { grid-area: work; min-width: 0; }
+.gallery-work img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(60svh, 40rem);
+  object-fit: contain;
+}
+.gallery-work figcaption {
+  display: grid;
+  gap: .15rem;
+  margin-top: .7rem;
+  color: #54463c;
+  font: 400 clamp(.9rem, 1.1vw, 1.1rem)/1.35 var(--sans);
+}
+.gallery-work figcaption strong { color: #30241f; }
+
+@media (max-width: 720px) {
+  .cover::before {
+    background:
+      linear-gradient(90deg, #211b16cb, #211b166a 60%, #211b1623),
+      linear-gradient(0deg, #21170ee6 1%, transparent 40%);
+  }
+  .cover-byline span { font-size: .88rem; }
+  .cover-location { font-size: .82rem; }
+  .cover-location::before { width: 1.75rem; }
+  .editorial-inner { padding-block: 1.6rem; }
+  .yearline { grid-template-columns: 1fr; margin-top: 1.4rem; }
+  .yearline li {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(5.1rem, .5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    border-top: 0;
+    border-left: 1px solid #ae8164;
+    margin-left: .26rem;
+    padding: .5rem 0 .5rem 1.05rem;
+  }
+  .yearline li::before { top: calc(50% - .24rem); left: -.26rem; }
+  .yearline b { font-size: clamp(2.1rem, 6.5vw, 2.8rem); }
+  .yearline time { gap: .2rem; }
+  .yearline time span { font-size: .87rem; }
+  .yearline li p { margin: 0; font-size: 1.08rem; }
+  .spaceflight-inner {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+  }
+  .spaceflight h2 { max-width: 16ch; font-size: clamp(2.4rem, 10vw, 4rem); }
+  .flight-duration { margin: .9rem 0; }
+  .flight-date { margin-top: 1rem; font-size: 1.13rem; }
+  .stamp-mount { padding: .85rem; }
+  .stamp-mount img { width: auto; max-width: 100%; height: clamp(7.5rem, 23svh, 19rem); }
+  .flight-exhibit figcaption { margin-top: .4rem; }
+}
+
+@media (max-width: 720px), (max-width: 960px) and (orientation: portrait) {
+  .theatre-spread {
+    grid-template-rows: minmax(clamp(10rem, 53vw, 26rem), 1fr) auto;
+  }
+  .theatre-program { width: auto; max-width: none; margin: 0; padding: 1.05rem var(--pad) 1.3rem; }
+  .theatre-program h2, .gallery-copy h2 { font-size: clamp(2.55rem, 9.4vw, 4rem); }
+  .theatre-program .body-copy { margin-top: .75rem; }
+  .theatre-dates { margin-top: .85rem; }
+  .theatre-dates li { padding: .35em 0; }
+  .theatre-scene { position: relative; inset: auto; }
+  .theatre-scene::after { background: linear-gradient(0deg, #181119 0, #181119b5 9%, transparent 26%); }
+  .theatre-scene img { object-position: 53% center; }
+  .theatre-scene figcaption { max-width: none; padding: .45rem var(--pad) .55rem; font-size: .87rem; }
+  .gallery-spread {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "work";
+    align-content: center;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+  }
+  .gallery-copy .body-copy { margin-top: .75rem; }
+  .gallery-example { margin-top: .85rem; padding-top: .65rem; }
+  .gallery-work { width: min(100%, 56svh); margin-inline: auto; }
+  .gallery-work img { max-height: none; }
+  .gallery-work figcaption { margin-top: .45rem; }
+}
+
+@media (max-height: 685px) and (min-width: 721px) {
+  .editorial-inner, .theatre-program, .spaceflight-inner { padding-block: 1rem; }
+  .yearline { margin-top: 1.65rem; }
+  .yearline li p { font-size: clamp(1.06rem, min(1.7vw, 3.3svh), 1.55rem); }
+  .theatre-dates { margin-top: .95rem; }
+  .flight-duration { margin: .8rem 0; }
+  .flight-date { margin-top: .85rem; padding-top: .45rem; }
+  .flight-copy .body-copy { line-height: 1.4; margin-top: .55rem; }
+}
+@media (max-height: 585px) and (min-width: 721px) {
+  .gallery-spread { padding-block: 1rem; }
+  .yearline { margin-top: 1.15rem; }
+  .flight-date { margin-top: 1rem; }
+  .stamp-mount { padding: 1.2rem; }
+}
+@media (max-width: 480px) and (max-height: 780px) {
+  .spaceflight-inner, .gallery-spread { gap: .85rem; padding-block: .9rem; }
+  .spaceflight h2 { font-size: clamp(2rem, 9.75vw, 2.5rem); }
+  .flight-duration { margin: .7rem 0; }
+  .stamp-mount { padding: .65rem; }
+  .stamp-mount img { height: clamp(7.5rem, 20svh, 11rem); }
+  .gallery-example { padding-top: .55rem; margin-top: .65rem; }
+}

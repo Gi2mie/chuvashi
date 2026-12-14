@@ -9,6 +9,7 @@ const next = document.querySelector("#next");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const chapterButtons = [];
 const progressButtons = [];
+const slideThumbnails = [];
 let activeIndex = -1;
 let nextScrollFrame = 0;
 
@@ -47,8 +48,8 @@ slides.forEach((slide, index) => {
   const marker = document.createElement("button");
   marker.type = "button";
   marker.dataset.go = index;
-  marker.setAttribute("aria-label", `Слайд ${index + 1}. ${label}`);
-  marker.title = label;
+  marker.setAttribute("aria-label", `Слайд ${index + 1}. ${title}`);
+  marker.dataset.preview = `${formatIndex(index)} · ${label}`;
   progress.append(marker);
   progressButtons.push(marker);
 
@@ -59,7 +60,12 @@ slides.forEach((slide, index) => {
   chapterButton.dataset.go = index;
   number.textContent = formatIndex(index);
   number.setAttribute("aria-hidden", "true");
-  chapterButton.append(number, title);
+  const thumbnail = new Image();
+  thumbnail.alt = "";
+  thumbnail.className = "chapter-thumbnail";
+  thumbnail.decoding = "async";
+  slideThumbnails.push(thumbnail);
+  chapterButton.append(thumbnail, number, title);
   chapter.append(chapterButton);
   chapters.append(chapter);
   chapterButtons.push(chapterButton);
@@ -85,6 +91,7 @@ function setCurrent(index) {
   slides.forEach((slide, position) => {
     const isActive = index === position;
     slide.classList.toggle("is-active", isActive);
+    slide.inert = !isActive;
     progressButtons[position].classList.toggle("is-past", position < index);
     [progressButtons[position], chapterButtons[position]].forEach(button => {
       if (isActive) button.setAttribute("aria-current", "step");
@@ -96,7 +103,8 @@ function setCurrent(index) {
   current.setAttribute("aria-label", `Слайд ${index + 1} из ${slides.length}`);
   prev.disabled = index === 0;
   next.disabled = index === slides.length - 1;
-  const destination = index === 0 ? location.pathname + location.search : `#${slides[index].id}`;
+  const destination = new URL(location.href);
+  destination.hash = index === 0 ? "" : slides[index].id;
   history.replaceState(null, "", destination);
 }
 
@@ -119,6 +127,8 @@ deck.addEventListener("scroll", () => {
   if (nextScrollFrame) return;
   nextScrollFrame = requestAnimationFrame(() => {
     nextScrollFrame = 0;
+    // A fullscreen change can queue a snap scroll before ResizeObserver restores the current slide.
+    if (lastWidth !== deck.clientWidth || lastHeight !== deck.clientHeight) return;
     const midpoint = deck.scrollTop + deck.clientHeight / 2;
     const nextIndex = slides.findIndex(slide => slide.offsetTop + slide.offsetHeight > midpoint);
     setCurrent(nextIndex === -1 ? slides.length - 1 : nextIndex);
@@ -134,13 +144,24 @@ document.addEventListener("click", event => {
   } else if ("dialog" in button.dataset) {
     button.closest("dialog")?.close();
     const dialog = document.getElementById(button.dataset.dialog);
+    if (dialog.id === "contents" && !slideThumbnails[0].hasAttribute("src")) {
+      slideThumbnails.forEach((thumbnail, index) => {
+        thumbnail.src = `assets/chapters/${slides[index].id}.jpg`;
+      });
+    }
     dialog.showModal();
     if (dialog.id === "sources") {
       const entry = sourceList.children[activeIndex];
       entry.open = true;
       entry.scrollIntoView({ block: "start" });
     } else if (dialog.id === "contents") {
+      chapterButtons[activeIndex].focus({ preventScroll: true });
       chapterButtons[activeIndex].scrollIntoView({ block: "nearest" });
+    } else if (dialog.id === "primer-view") {
+      const viewport = dialog.querySelector(".reader-scroll");
+      const print = viewport.querySelector("img");
+      // The first reading exercise starts a quarter of the way down the scan.
+      viewport.scrollTop = Math.max(0, print.clientHeight * .27 - viewport.clientHeight * .38);
     }
   } else if ("close" in button.dataset) {
     button.closest("dialog")?.close();
@@ -165,6 +186,11 @@ document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey || document.querySelector("dialog[open]")) return;
   const slide = slides[activeIndex];
   const isInteractive = event.target.closest?.("button, a, input, textarea, select");
+  if (event.code === "KeyF" && !event.repeat && !fullscreen.hidden) {
+    event.preventDefault();
+    fullscreen.click();
+    return;
+  }
   if (event.key === " " && isInteractive) return;
   const direction = {
     ArrowRight: 1, ArrowDown: 1, PageDown: 1,
@@ -194,6 +220,15 @@ document.addEventListener("keydown", event => {
 
 const fullscreen = document.querySelector(".fullscreen");
 fullscreen.hidden = !document.fullscreenEnabled;
+let hideControlsTimer;
+
+function showControls() {
+  clearTimeout(hideControlsTimer);
+  document.body.classList.remove("controls-hidden");
+  if (!document.fullscreenElement) return;
+  hideControlsTimer = setTimeout(() => document.body.classList.add("controls-hidden"), 2200);
+}
+
 fullscreen.addEventListener("click", async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -204,8 +239,19 @@ fullscreen.addEventListener("click", async () => {
 });
 document.addEventListener("fullscreenchange", () => {
   const label = document.fullscreenElement ? "Выйти из полноэкранного режима" : "На весь экран";
-  fullscreen.title = label;
+  fullscreen.title = label + " (F)";
   fullscreen.setAttribute("aria-label", label);
+  if (document.fullscreenElement) {
+    deck.focus({ preventScroll: true });
+    document.addEventListener("pointermove", showControls);
+    document.addEventListener("pointerdown", showControls);
+    document.addEventListener("focusin", showControls);
+  } else {
+    document.removeEventListener("pointermove", showControls);
+    document.removeEventListener("pointerdown", showControls);
+    document.removeEventListener("focusin", showControls);
+  }
+  showControls();
 });
 
 const firstIndex = requestedIndex();
